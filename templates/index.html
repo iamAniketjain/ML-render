@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Placement Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+        }
+        .form-container {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+        .form-container input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 20px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .form-container input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+        .form-container input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .result {
+            font-size: 1.5em;
+            color: #4CAF50;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Student Placement Prediction</h2>
+        <form action="/predict" method="post">
+            <label for="customerID">customer ID:</label>
+            <input type="number" name="customerID" required>
+            
+            <label for="gender">gender:(male=1,female=0)</label>
+            <input type="number" name="gender" required>
+            
+            <label for="SeniorCitizen">Senior Citizen:(yes=1, no=0)</label>
+            <input type="number" name="SeniorCitizen" required>
+            
+            <label for="Partner">Partner :(yes=1, no=0)</label>
+            <input type="number" name="Partner" required>
+            
+            <label for="Dependents">Dependents:(yes=1, no-0)</label>
+            <input type="number" name="Dependents" required>
+
+            <label for="tenure">tenure:</label>
+            <input type="number" name="tenure" required>
+            
+            <label for="PhoneService">Phone Service:(yes=1, no-0)</label>
+            <input type="number" name="PhoneService" required>
+            
+            <label for="MultipleLines">MultipleLines:(yes=2, no=0, No internet service=1)</label>
+            <input type="number" name="MultipleLines" required>
+            
+            <label for="InternetService">Internet Service:(Fiber optic= 1,DSL= 0, No=2)</label>
+            <input type="number" name="InternetService" required>
+            
+            <label for="OnlineSecurity">Online Security:(yes=2, no=0, No internet service=1)</label>
+            <input type="number" name="OnlineSecurity" required>
+
+            <label for="OnlineBackup">Online Backup:(yes=2, no=0, No internet service=1)</label>
+            <input type="number" name="OnlineBackup" required>
+            
+            <label for="DeviceProtection">Device Protection:(yes=2, no=0, No internet service=1)</label>
+            <input type="number" name="DeviceProtection" required>
+            
+            <label for="TechSupport">TechSupport:(yes=2, no=0, No internet service=1)</label>
+            <input type="number" name="TechSupport" required>
+            
+            <label for="StreamingTV">Streaming TV:(yes=2, no=0, No internet service=1)</label>
+            <input type="number" name="StreamingTV" required>
+            
+            <label for="StreamingMovies">Streaming Movies:(yes=2, no=0, No internet service=1)</label>
+            <input type="number" name="StreamingMovies" required>
+
+            <label for="Contract">Contract:(Month-to-month=0 ,Two year=2 , One year=1)</label>
+            <input type="number" name="Contract" required>
+            
+            <label for="PaperlessBilling">Paperless Billing:(yes=1, no-0) </label>
+            <input type="number" name="PaperlessBilling" required>
+            
+            <label for="PaymentMethod">Payment Method:(Electronic check= 2,Mailed check= 3, Bank transfer (automatic) = 1,Credit card (automatic)=0)</label>
+            <input type="number" name="PaymentMethod" required>
+            
+            <label for="MonthlyCharges">Monthly Charges:</label>
+            <input type="number" name="MonthlyCharges" required>
+            
+            <label for="TotalCharges">Total Charges:</label>
+            <input type="number" name="TotalCharges" required>
+     
+            <input type="submit" value="Predict">
+        </form>
+        {% if prediction_text %}
+        <div class="result">{{ prediction_text }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
